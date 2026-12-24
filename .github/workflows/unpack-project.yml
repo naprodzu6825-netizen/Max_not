@@ -1,0 +1,33 @@
+name: Extract NoConnection project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract project
+        run: |
+          set -e
+          ZIP="NoConnection_Codemagic_Project.zip"
+          mkdir -p /tmp/project
+          unzip -q "$ZIP" -d /tmp/project
+
+          SOURCE="/tmp/project/NoConnection_Codemagic_Project"
+          cp -a "$SOURCE"/. .
+
+          rm "$ZIP"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          git commit -m "Add NoConnection project"
+          git push
